@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Multilingual Transformers</title>
+  <script type="module">
+    import { pipeline } from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.4.0';
+
+    window.onload = async () => {
+      const classifier = await pipeline('text-classification', 'Xenova/papluca-xlm-roberta-base-language-detection');
+
+      const input = "नमस्ते, आप कैसे हैं?";
+      const output = await classifier(input);
+
+      document.getElementById("result").innerText = JSON.stringify(output, null, 2);
+    };
+  </script>
+</head>
+<body>
+  <h1>Language Detection (Multilingual)</h1>
+  <pre id="result">Detecting...</pre>
+</body>
+</html>
